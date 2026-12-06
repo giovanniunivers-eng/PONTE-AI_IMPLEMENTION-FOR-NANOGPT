@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\PonteAI.Api\PonteAI.Api.csproj" />
+    <ProjectReference Include="..\PonteAI.Agents\PonteAI.Agents.csproj" />
+    <ProjectReference Include="..\PonteAI.Browser\PonteAI.Browser.csproj" />
+  </ItemGroup>
+</Project>

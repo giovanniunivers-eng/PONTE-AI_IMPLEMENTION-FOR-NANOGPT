@@ -1,0 +1,49 @@
+[
+  {
+    "Name": "Gemini",
+    "Url": "https://gemini.google.com/app",
+    "InputSelector": "div[contenteditable=true]",
+    "SendSelector": "button[aria-label*='Send']",
+    "ResponseSelector": "message-content",
+    "ConversationSelector": "main h1",
+    "BusySelector": "button[aria-label*='Stop' i]",
+    "ConversationUrlPattern": "^/app/[A-Za-z0-9_-]+/?$"
+  },
+  {
+    "Name": "ChatGPT",
+    "Url": "https://chatgpt.com/",
+    "InputSelector": "#prompt-textarea, [data-composer-markdown][contenteditable='true']",
+    "SendSelector": "button[data-testid='send-button']",
+    "ResponseSelector": "[data-message-author-role='assistant']",
+    "ConversationSelector": "main h1",
+    "BusySelector": "button[data-testid='stop-button']",
+    "ConversationUrlPattern": "^/c/[A-Za-z0-9-]+/?$"
+  },
+  {
+    "Name": "Qwen",
+    "Url": "https://chat.qwen.ai/",
+    "InputSelector": "textarea",
+    "SendSelector": "button[type='submit']",
+    "ResponseSelector": ".markdown-body",
+    "ConversationSelector": "main h1",
+    "BusySelector": "button[aria-label*='Stop' i]"
+  },
+  {
+    "Name": "Hugging Face",
+    "Url": "https://huggingface.co/chat/",
+    "InputSelector": "textarea",
+    "SendSelector": "button[type='submit']",
+    "ResponseSelector": ".prose",
+    "ConversationSelector": "main h1",
+    "BusySelector": "button[aria-label*='Stop' i]"
+  },
+  {
+    "Name": "OpenRouter",
+    "Url": "https://openrouter.ai/chat",
+    "InputSelector": "textarea",
+    "SendSelector": "button[type='submit']",
+    "ResponseSelector": ".markdown",
+    "ConversationSelector": "main h1",
+    "BusySelector": "button[aria-label*='Stop' i]"
+  }
+]

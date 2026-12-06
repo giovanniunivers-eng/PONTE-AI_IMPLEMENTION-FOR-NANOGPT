@@ -1,0 +1,10 @@
+# Optional dependencies for the portable atlas-based visualization bundle.
+numpy>=1.26,<3
+scipy>=1.11,<2
+nibabel>=5.2,<6
+nilearn>=0.10,<1
+matplotlib>=3.8,<4
+Pillow>=10,<13
+imageio[ffmpeg]>=2.34,<3
+torch>=2.2,<3
+scikit-image>=0.23,<1

@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "OmniBridge — prototipo locale",
+  "version": "1.0.0",
+  "description": "Sessioni esplicite per eseguire richieste omnibridge/1 sul proprio server locale.",
+  "minimum_chrome_version": "114",
+  "permissions": ["storage", "activeTab", "alarms"],
+  "host_permissions": ["http://127.0.0.1/*"],
+  "background": {"service_worker": "service_worker.js"},
+  "action": {
+    "default_title": "OmniBridge",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [{
+    "matches": ["https://chatgpt.com/*"],
+    "js": ["protocol.js", "agent_core.js"],
+    "run_at": "document_idle",
+    "all_frames": false
+  }],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src http://127.0.0.1:8000"
+  }
+}

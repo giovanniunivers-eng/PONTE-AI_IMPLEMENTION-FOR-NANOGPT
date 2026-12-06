@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FEM run input v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol_version",
+    "run_id",
+    "run_class",
+    "training_use",
+    "locked_input",
+    "ball",
+    "impact_geometry",
+    "neck",
+    "models",
+    "derived_reference"
+  ],
+  "properties": {
+    "protocol_version": {
+      "const": "1.0"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "run_class": {
+      "enum": [
+        "Core",
+        "Anchor",
+        "Validation"
+      ]
+    },
+    "training_use": {
+      "enum": [
+        "TRAIN",
+        "SEALED_VALIDATION"
+      ]
+    },
+    "locked_input": {
+      "const": true
+    },
+    "ball": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mass_kg",
+        "velocity_ms",
+        "pressure_atm",
+        "initial_velocity_vector_ms"
+      ],
+      "properties": {
+        "mass_kg": {
+          "type": "number",
+          "minimum": 0.41,
+          "maximum": 0.45
+        },
+        "velocity_ms": {
+          "type": "number",
+          "minimum": 15,
+          "maximum": 30
+        },
+        "pressure_atm": {
+          "type": "number",
+          "minimum": 0.6,
+          "maximum": 1.1
+        },
+        "initial_velocity_vector_ms": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      }
+    },
+    "impact_geometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "theta_vertical_deg",
+        "phi_lateral_deg",
+        "contact_y_mm",
+        "contact_z_mm",
+        "contact_x_mm",
+        "contact_x_rule",
+        "direction_unit_vector"
+      ],
+      "properties": {
+        "theta_vertical_deg": {
+          "type": "number",
+          "minimum": 5,
+          "maximum": 30
+        },
+        "phi_lateral_deg": {
+          "type": "number",
+          "minimum": -10,
+          "maximum": 10
+        },
+        "contact_y_mm": {
+          "type": "number",
+          "minimum": -20,
+          "maximum": 20
+        },
+        "contact_z_mm": {
+          "type": "number",
+          "minimum": -25,
+          "maximum": 25
+        },
+        "contact_x_mm": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "contact_x_rule": {
+          "type": "string"
+        },
+        "direction_unit_vector": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      }
+    },
+    "neck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "Low",
+            "Mid",
+            "High"
+          ]
+        }
+      }
+    },
+    "models": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "head_orientation",
+        "head_model_id",
+        "neck_model_id",
+        "ball_model_id",
+        "material_set_id"
+      ],
+      "properties": {
+        "head_orientation": {
+          "type": "string"
+        },
+        "head_model_id": {
+          "type": "string"
+        },
+        "neck_model_id": {
+          "type": "string"
+        },
+        "ball_model_id": {
+          "type": "string"
+        },
+        "material_set_id": {
+          "type": "string"
+        }
+      }
+    },
+    "derived_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kinetic_energy_J",
+        "momentum_kgms",
+        "flight_time_2m_s"
+      ],
+      "properties": {
+        "kinetic_energy_J": {
+          "type": "number",
+          "minimum": 0
+        },
+        "momentum_kgms": {
+          "type": "number",
+          "minimum": 0
+        },
+        "flight_time_2m_s": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

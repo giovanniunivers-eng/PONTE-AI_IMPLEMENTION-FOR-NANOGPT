@@ -1,0 +1,88 @@
+version: "1.2"
+phases:
+  - id: P0
+    title: Controller software and invariants
+    tasks:
+      - install package and run tests
+      - validate 48 run inputs
+      - enforce validation seal
+      - implement manifest hashing
+    acceptance:
+      - pytest passes
+      - validate reports 48/48
+      - no command can include V01-V06 in training
+  - id: P1
+    title: External model inspection and G0 lock
+    blockers:
+      - VIVA+ release supplied
+      - LS-DYNA build/license supplied
+      - football model/calibration supplied
+      - FEBio brain model supplied
+    tasks:
+      - inspect VIVA+ 50M-standing file layout and output metadata
+      - identify head-CG kinematic mapping and facial contact surface
+      - lock VIVA+ hashes and solver build
+      - lock neck-state implementation
+      - lock football calibration report
+      - lock Stage-B mesh/material/boundary/fibre source
+    acceptance:
+      - model_lock contains no unresolved fields for planned stage
+  - id: P2
+    title: Stage-A deck generator and dry-run
+    tasks:
+      - generate deterministic LS-DYNA cases for all 48 runs
+      - derive contact_x from locked facial surface
+      - verify non-overlapping IDs and unit consistency
+      - emit provenance manifest per case
+    acceptance:
+      - generated decks parse in preprocessor / LS-DYNA check mode
+      - identical input produces identical deck hash
+  - id: P3
+    title: Stage-A training execution and extraction
+    tasks:
+      - execute C01-C36 and A01-A06 only
+      - extract 6-DOF skull kinematics and impact/contact/energy QA
+      - rerun failed cases with identical inputs only
+    acceptance:
+      - 42/42 PASS or documented stop
+  - id: P4
+    title: Stage-B FEBio generator/execution
+    tasks:
+      - validate Stage-A kinematics CSV
+      - render FEBio boundary/load files
+      - rigid-motion sanity test
+      - execute 42 training cases
+      - extract portable intracranial fields
+    acceptance:
+      - 42/42 Stage-B QC PASS or documented stop
+  - id: P5
+    title: Endpoints and surrogate freeze
+    tasks:
+      - compute preregistered endpoints
+      - POD fields with >=95% spatial variance
+      - compare surrogate families only in training CV
+      - freeze selected surrogate/hyperparameters
+    acceptance:
+      - frozen surrogate manifest created before validation
+  - id: P6
+    title: Sealed validation
+    tasks:
+      - predict V01-V06 first
+      - execute V01-V06 only after prediction freeze
+      - compute scalar/spatial validation metrics
+    acceptance:
+      - pass internal validation rule or stop and expand training FEM without relabeling V runs
+  - id: P7
+    title: Monte Carlo and PPIM
+    tasks:
+      - sample locked input distributions
+      - reconstruct PPIM-MPS/MPSR/AFS and uncertainty
+      - consensus rank map
+      - hash/freeze prediction manifest
+    acceptance:
+      - PPIM package frozen before confirmatory dMRI unblinding
+  - id: P8
+    title: Imaging handoff (separate blinded pipeline)
+    tasks:
+      - consume only locked imaging derivatives at concordance stage
+      - keep clinical holdout locked until primary analysis freeze

@@ -1,0 +1,35 @@
+:root {color-scheme: light; font: 14px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #172b3a; background: #f5f7fa;}
+* {box-sizing: border-box;}
+body {width: 390px; margin: 0; padding: 18px;}
+header {display: flex; align-items: center; justify-content: space-between; gap: 8px;}
+h1 {font-size: 23px; letter-spacing: -.5px; margin: 0;}
+h2 {font-size: 15px; margin: 0 0 10px;}
+p {margin: 8px 0;}
+.badge {font-size: 10px; text-transform: uppercase; letter-spacing: .6px; color: #335e71; background: #e1edf2; border-radius: 20px; padding: 5px 8px; white-space: nowrap;}
+.intro {color: #536775; margin: 7px 0 16px;}
+section {padding: 15px; margin: 0 0 12px; background: #fff; border: 1px solid #dfe5ea; border-radius: 10px;}
+label {display: block; font-size: 12px; font-weight: 600; margin: 10px 0 6px;}
+input:not([type="checkbox"]) {display: block; width: 100%; padding: 9px 10px; border: 1px solid #bccbd4; background: #fff; color: #132c3c; border-radius: 5px; margin-top: 5px; font: inherit;}
+input[readonly] {background: #f5f7f9; font: 11px ui-monospace, SFMono-Regular, Consolas, monospace;}
+input:focus-visible, button:focus-visible, summary:focus-visible {outline: 3px solid #99cfe1; outline-offset: 2px;}
+.row {display: flex; gap: 10px;}
+.row > label {flex: 1; min-width: 0;}
+.check {display: flex; align-items: flex-start; gap: 7px; line-height: 1.4; margin-top: 14px;}
+.check input {flex: none; margin-top: 3px; accent-color: #00687f;}
+.small {font-size: 11px; line-height: 1.5; color: #536775; overflow-wrap: anywhere;}
+.notice {background: #f4f8fb; border-left: 3px solid #6a91a4; font-size: 11px; padding: 9px 10px; color: #355363;}
+button {cursor: pointer; border: 1px solid #00677d; background: #00677d; color: #fff; font: 600 12px/1.4 system-ui, sans-serif; padding: 10px 12px; border-radius: 5px;}
+button:hover:enabled {filter: brightness(.94);}
+button:disabled {cursor: default; opacity: .5;}
+button.secondary {background: #fff; color: #285268; border-color: #b8cad3;}
+#connect, .wide {width: 100%; margin-top: 9px;}
+.buttons {display: flex; gap: 8px; margin-top: 10px;}
+.buttons button {flex: 1;}
+#status {white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px;}
+#feedback {font-size: 12px; overflow-wrap: anywhere;}
+#feedback.error {color: #a1262b;}
+#feedback.success {color: #13644b;}
+details {margin-top: 12px;}
+summary {cursor: pointer; font-size: 12px; font-weight: 600;}
+pre {font-size: 10px; line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 220px; overflow: auto; background: #f4f7f9; padding: 10px;}
+footer {font-size: 10px; color: #607582; padding: 0 3px 5px;}

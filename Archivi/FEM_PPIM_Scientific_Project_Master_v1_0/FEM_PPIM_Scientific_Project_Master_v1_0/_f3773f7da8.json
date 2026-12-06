@@ -1,0 +1,11 @@
+{
+  "contract_version": "1.0",
+  "brain_model_id": "TBD_VALIDATED_BRAIN_MODEL",
+  "base_feb_path": "TBD",
+  "mesh_sha256": "TBD_64_HEX",
+  "material_set_id": "TBD",
+  "primary_fibre_orientation_source": "TBD_INDEPENDENT_OF_FUTURE_ABNORMALITY_MAP",
+  "skull_boundary_set": "TBD",
+  "unit_system": "mm-ms-kg",
+  "notes": "Primary fibre field must be frozen independently of future confirmatory dMRI abnormality results."
+}

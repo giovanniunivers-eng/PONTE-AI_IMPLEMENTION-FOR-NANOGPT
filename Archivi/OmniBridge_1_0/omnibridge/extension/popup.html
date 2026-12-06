@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OmniBridge</title>
+  <link rel="stylesheet" href="popup.css">
+  <script defer src="popup.js"></script>
+</head>
+<body>
+  <header><h1>OmniBridge</h1><span class="badge">Prototipo locale</span></header>
+  <p class="intro">Una sessione, una conversazione, un comando alla volta.</p>
+  <section aria-labelledby="connection-title">
+    <h2 id="connection-title">1. Collega il server</h2>
+    <p class="small">Server: <code>127.0.0.1:8000</code></p>
+    <label for="extension-id">ID dell’estensione da usare all’avvio del server</label>
+    <input id="extension-id" readonly aria-label="ID dell'estensione">
+    <label for="token">Token mostrato nel terminale</label>
+    <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="Incolla il token completo">
+    <button id="connect" type="button">Verifica e collega</button>
+    <p id="server" class="small">Server non collegato.</p>
+  </section>
+  <section aria-labelledby="session-title">
+    <h2 id="session-title">2. Avvia nella scheda attiva</h2>
+    <p class="small">Usa una conversazione già aperta e attendi che ChatGPT abbia finito di rispondere. Dopo l’avvio, invia il compito.</p>
+    <div class="row">
+      <label for="steps">Esecuzioni massime<input id="steps" type="number" min="1" max="20" value="5"></label>
+      <label for="minutes">Durata in minuti<input id="minutes" type="number" min="1" max="30" value="10"></label>
+    </div>
+    <label class="check"><input id="auto-send" type="checkbox"> <span>Invia i risultati automaticamente a ChatGPT</span></label>
+    <p class="small">Se disattivato, il risultato viene inserito in bozza e il ciclo attende il tuo invio.</p>
+    <p class="notice">I comandi vengono eseguiti con i privilegi del server. La cartella di lavoro non è una sandbox. L’avvio autorizza fino al numero di esecuzioni indicato.</p>
+    <div class="buttons"><button id="arm" type="button">Avvia sessione</button><button id="stop" class="secondary" type="button">Ferma</button></div>
+    <p class="small">Ferma richiede l’interruzione del job; le operazioni già effettuate restano.</p>
+  </section>
+  <section aria-labelledby="status-title">
+    <h2 id="status-title">Stato</h2>
+    <p id="status" role="status">Caricamento…</p>
+    <p id="feedback" aria-live="polite"></p>
+    <div class="buttons"><button id="refresh" class="secondary" type="button">Aggiorna</button><button id="check-page" class="secondary" type="button">Verifica pagina</button></div>
+    <button id="copy-result" class="secondary wide" type="button" disabled>Copia ultimo risultato</button>
+    <details id="result-details" hidden><summary>Ultimo risultato</summary><pre id="result"></pre></details>
+  </section>
+  <footer>L’adattatore dell’interfaccia ChatGPT è sperimentale: se i controlli cambiano, la sessione si ferma.</footer>
+</body>
+</html>

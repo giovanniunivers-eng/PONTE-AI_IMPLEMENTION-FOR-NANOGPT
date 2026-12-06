@@ -1,0 +1,3 @@
+# Core runtime and workstation remain standard-library only.
+pydicom==3.0.1
+numpy>=1.26,<3

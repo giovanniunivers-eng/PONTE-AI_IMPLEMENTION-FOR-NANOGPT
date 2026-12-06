@@ -1,0 +1,12 @@
+﻿.venv/
+__pycache__/
+*.pyc
+logs/
+*.jsonl
+test_e2e.py
+anteprime/
+*.zip
+GioGio-main/
+
+client_secret.json
+token.json

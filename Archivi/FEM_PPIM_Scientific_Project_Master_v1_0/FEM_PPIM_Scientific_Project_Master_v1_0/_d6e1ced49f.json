@@ -1,0 +1,11 @@
+{
+  "deviation_id": "DEV-XXXX",
+  "date_utc": null,
+  "stage": null,
+  "description": "",
+  "reason": "",
+  "affected_runs": [],
+  "changes_confirmatory_analysis": false,
+  "classification": "TBD: technical|confirmatory-impact|exploratory",
+  "approved_by": []
+}

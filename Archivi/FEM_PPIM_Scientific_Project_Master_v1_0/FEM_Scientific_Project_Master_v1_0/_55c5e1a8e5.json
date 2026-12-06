@@ -1,0 +1,17 @@
+{
+  "contract_version": "1.0",
+  "model_id": "TBD_VALIDATED_DEFORMABLE_FOOTBALL_MODEL",
+  "main_include_path": "TBD",
+  "model_sha256": "TBD_64_HEX",
+  "case_parameter_contract": {
+    "velocity_parameter_names": [
+      "TBD_VX",
+      "TBD_VY",
+      "TBD_VZ"
+    ],
+    "pressure_parameter_name": "TBD_PRESSURE",
+    "mass_parameter_name": "TBD_MASS"
+  },
+  "validation_report_path": "TBD",
+  "notes": "Do not finalize until calibration/validation report passes protocol requirements."
+}

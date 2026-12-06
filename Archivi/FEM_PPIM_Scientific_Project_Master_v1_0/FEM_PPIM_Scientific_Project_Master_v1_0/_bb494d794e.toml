@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "femppim"
+version = "1.2.0"
+description = "Controller/scaffold for locked FEM-to-PPIM research pipeline"
+requires-python = ">=3.11"
+dependencies = ["numpy>=2.0", "pandas>=2.2", "scipy>=1.13", "scikit-learn>=1.5", "jsonschema>=4.20", "PyYAML>=6.0", "h5py>=3.10"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+imaging = ["nibabel>=5"]
+
+[project.scripts]
+femppim = "femppim.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FEM QC v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "run_id",
+    "mesh_qc",
+    "contact_qc",
+    "energy_qc",
+    "timestep_qc",
+    "boundary_condition_qc",
+    "anatomical_qc",
+    "overall_status",
+    "notes"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string"
+    },
+    "mesh_qc": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "NOT_EVALUATED"
+      ]
+    },
+    "contact_qc": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "NOT_EVALUATED"
+      ]
+    },
+    "energy_qc": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "NOT_EVALUATED"
+      ]
+    },
+    "timestep_qc": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "NOT_EVALUATED"
+      ]
+    },
+    "boundary_condition_qc": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "NOT_EVALUATED"
+      ]
+    },
+    "anatomical_qc": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "NOT_EVALUATED"
+      ]
+    },
+    "overall_status": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "NOT_EVALUATED"
+      ]
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

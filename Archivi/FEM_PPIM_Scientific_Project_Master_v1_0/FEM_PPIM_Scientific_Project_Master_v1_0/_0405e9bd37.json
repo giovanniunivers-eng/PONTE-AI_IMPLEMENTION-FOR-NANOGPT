@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Locked FEBio brain model contract",
+  "type": "object",
+  "required": [
+    "contract_version",
+    "brain_model_id",
+    "base_feb_path",
+    "mesh_sha256",
+    "material_set_id",
+    "primary_fibre_orientation_source",
+    "skull_boundary_set",
+    "unit_system"
+  ],
+  "properties": {
+    "contract_version": {
+      "type": "string"
+    },
+    "brain_model_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "base_feb_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mesh_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{64}$"
+    },
+    "material_set_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "primary_fibre_orientation_source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "skull_boundary_set": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit_system": {
+      "enum": [
+        "mm-ms-kg",
+        "m-s-kg"
+      ]
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

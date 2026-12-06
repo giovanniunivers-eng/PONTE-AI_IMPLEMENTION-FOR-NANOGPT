@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PonteAI.Core/PonteAI.Core.csproj" />
+    <Project Path="src/PonteAI.Mcp/PonteAI.Mcp.csproj" />
+    <Project Path="src/PonteAI.Browser/PonteAI.Browser.csproj" />
+    <Project Path="src/PonteAI.Api/PonteAI.Api.csproj" />
+    <Project Path="src/PonteAI.Agents/PonteAI.Agents.csproj" />
+    <Project Path="src/PonteAI.App/PonteAI.App.csproj" />
+    <Project Path="src/PonteAI.Cli/PonteAI.Cli.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PonteAI.Tests/PonteAI.Tests.csproj" />
+    <Project Path="tests/PonteAI.UiTests/PonteAI.UiTests.csproj" />
+    <Project Path="tests/PonteAI.Cli.TestHost/PonteAI.Cli.TestHost.csproj" />
+  </Folder>
+</Solution>

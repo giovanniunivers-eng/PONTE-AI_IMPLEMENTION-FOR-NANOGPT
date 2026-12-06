@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <ProjectReference Include="..\..\src\PonteAI.Core\PonteAI.Core.csproj" />
+    <ProjectReference Include="..\..\src\PonteAI.Api\PonteAI.Api.csproj" />
+    <ProjectReference Include="..\..\src\PonteAI.Browser\PonteAI.Browser.csproj" />
+    <ProjectReference Include="..\..\src\PonteAI.Mcp\PonteAI.Mcp.csproj" />
+    <ProjectReference Include="..\..\src\PonteAI.Cli\PonteAI.Cli.csproj" />
+    <ProjectReference Include="..\PonteAI.Cli.TestHost\PonteAI.Cli.TestHost.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+</Project>

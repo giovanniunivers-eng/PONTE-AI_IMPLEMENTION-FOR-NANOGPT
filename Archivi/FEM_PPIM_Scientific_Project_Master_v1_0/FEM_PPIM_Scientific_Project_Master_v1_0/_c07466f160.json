@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Stage-A skull kinematics CSV contract",
+  "type": "object",
+  "properties": {
+    "columns": {
+      "const": [
+        "time_ms",
+        "tx_mm",
+        "ty_mm",
+        "tz_mm",
+        "vx_mm_per_ms",
+        "vy_mm_per_ms",
+        "vz_mm_per_ms",
+        "ax_mm_per_ms2",
+        "ay_mm_per_ms2",
+        "az_mm_per_ms2",
+        "qw",
+        "qx",
+        "qy",
+        "qz",
+        "wx_rad_per_ms",
+        "wy_rad_per_ms",
+        "wz_rad_per_ms",
+        "alphax_rad_per_ms2",
+        "alphay_rad_per_ms2",
+        "alphaz_rad_per_ms2"
+      ]
+    }
+  },
+  "required": [
+    "columns"
+  ]
+}

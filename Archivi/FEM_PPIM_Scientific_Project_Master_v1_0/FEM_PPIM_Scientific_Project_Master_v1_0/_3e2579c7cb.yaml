@@ -1,0 +1,15 @@
+version: "1.0"
+status: "UNLOCKED_TEMPLATE"
+rule: >
+  Do not map Low/Mid/High to arbitrary stiffness multipliers. Implement using a validated VIVA+ mechanism
+  (e.g., muscle activation/pre-tension/approved positioning or another documented method) and lock the exact mapping.
+states:
+  Low:
+    implementation: TBD
+    validation_reference: TBD
+  Mid:
+    implementation: TBD
+    validation_reference: TBD
+  High:
+    implementation: TBD
+    validation_reference: TBD

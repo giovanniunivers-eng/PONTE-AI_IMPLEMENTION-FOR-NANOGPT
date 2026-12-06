@@ -1,0 +1,52 @@
+{
+  "version": "1.0",
+  "prediction_roi": [
+    "corpus_callosum_genu",
+    "corpus_callosum_body",
+    "corpus_callosum_splenium",
+    "superior_longitudinal_fasciculus_left",
+    "superior_longitudinal_fasciculus_right",
+    "cingulum_left",
+    "cingulum_right",
+    "uncinate_left",
+    "uncinate_right",
+    "corona_radiata_anterior_left",
+    "corona_radiata_anterior_right",
+    "corona_radiata_superior_left",
+    "corona_radiata_superior_right",
+    "internal_capsule_left",
+    "internal_capsule_right",
+    "anterior_thalamic_radiation_left",
+    "anterior_thalamic_radiation_right",
+    "posterior_thalamic_radiation_left",
+    "posterior_thalamic_radiation_right",
+    "deep_frontal_white_matter_left",
+    "deep_frontal_white_matter_right",
+    "brainstem",
+    "superior_cerebellar_peduncle_left",
+    "superior_cerebellar_peduncle_right",
+    "medial_temporal_region_left",
+    "medial_temporal_region_right"
+  ],
+  "data_driven_roi": [
+    "ppim_top_1pct",
+    "ppim_top_5pct",
+    "ppim_top_10pct",
+    "ppim_top_20pct"
+  ],
+  "clinical_holdout": [
+    {
+      "id": "H01",
+      "label": "left_centrum_semiovale_preexisting_foci",
+      "locked": true,
+      "coordinates": null
+    },
+    {
+      "id": "H02",
+      "label": "right_frontal_corticosubcortical_focus_preexisting",
+      "locked": true,
+      "coordinates": null
+    }
+  ],
+  "rule": "Clinical holdout coordinates remain unavailable to confirmatory FEM fitting and PPIM generation."
+}

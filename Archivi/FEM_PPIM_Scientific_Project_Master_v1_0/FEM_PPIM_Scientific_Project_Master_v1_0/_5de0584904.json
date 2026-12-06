@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "version",
+    "status",
+    "mechanism",
+    "states",
+    "reviewed_by"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "status": {
+      "const": "LOCKED"
+    },
+    "mechanism": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reviewed_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "review_note": {
+      "type": "string"
+    },
+    "states": {
+      "type": "object",
+      "required": [
+        "Low",
+        "Mid",
+        "High"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "Low": {
+          "$ref": "#/$defs/state"
+        },
+        "Mid": {
+          "$ref": "#/$defs/state"
+        },
+        "High": {
+          "$ref": "#/$defs/state"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "state": {
+      "type": "object",
+      "required": [
+        "implementation_file",
+        "sha256",
+        "description",
+        "validation_reference"
+      ],
+      "properties": {
+        "implementation_file": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{64}$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "validation_reference": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

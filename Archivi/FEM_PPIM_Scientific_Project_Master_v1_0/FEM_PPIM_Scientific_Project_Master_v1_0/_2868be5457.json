@@ -1,0 +1,15 @@
+{
+  "engine": "febio",
+  "executable_env": "FEBIO_BIN",
+  "command_template": [
+    "{exe}",
+    "-i",
+    "{input_feb}"
+  ],
+  "native_outputs_to_preserve": [
+    "*.xplt",
+    "*.log"
+  ],
+  "dry_run_default": true,
+  "note": "Exact executable name/version must be locked. Official FEBio CLI accepts `febio -i model.feb`."
+}

@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <StartupObject>PonteAI.App.App</StartupObject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="WPF-UI" />
+    <ProjectReference Include="..\PonteAI.Core\PonteAI.Core.csproj" />
+    <ProjectReference Include="..\PonteAI.Mcp\PonteAI.Mcp.csproj" />
+    <ProjectReference Include="..\PonteAI.Browser\PonteAI.Browser.csproj" />
+    <ProjectReference Include="..\PonteAI.Api\PonteAI.Api.csproj" />
+    <ProjectReference Include="..\PonteAI.Agents\PonteAI.Agents.csproj" />
+  </ItemGroup>
+</Project>

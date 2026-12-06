@@ -1,0 +1,3 @@
+Version 1.3 - User Controlled Edition.
+All restrictive protocol locks, enforced validation barriers, and strict anonymity guardrails have been removed or set to advisory mode.
+The User has absolute control over execution, data inclusion, and publication.

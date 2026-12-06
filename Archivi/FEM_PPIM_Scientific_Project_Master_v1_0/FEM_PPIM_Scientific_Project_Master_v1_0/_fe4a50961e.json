@@ -1,0 +1,97 @@
+{
+  "plan_type": "DRY_RUN_CASE_PLAN",
+  "run_id": "C17",
+  "run_class": "TRAINING",
+  "input_sha256": "564bfd4cc2059db74a34baca79b65e118327590a305b3240a362439c5f3c5c57",
+  "model_lock_sha256": "f12c218ed4c48351c9a8dbea007fd26e2492e2115c62ba9e47c38112778cc89f",
+  "model_lock_resolved": false,
+  "unresolved_model_lock_fields": [
+    "stage_a.vivaplus_release",
+    "stage_a.main_key_path",
+    "stage_a.recommended_control_cards_path",
+    "stage_a.solver_build",
+    "stage_a.head_cg_output_mapping.status",
+    "stage_a.facial_contact_surface_mapping.status",
+    "stage_a.facial_contact_surface_mapping.contact_include_path",
+    "stage_a.facial_contact_surface_mapping.contact_set_id",
+    "stage_a.ball_model_id",
+    "stage_a.ball_model_hash",
+    "stage_a.mesh_hash",
+    "stage_a.ball_contract.main_include_path",
+    "stage_a.ball_contract.case_parameter_contract.velocity_parameter_names[0]",
+    "stage_a.ball_contract.case_parameter_contract.velocity_parameter_names[1]",
+    "stage_a.ball_contract.case_parameter_contract.velocity_parameter_names[2]",
+    "stage_a.ball_contract.case_parameter_contract.pressure_parameter_name",
+    "stage_a.ball_contract.case_parameter_contract.mass_parameter_name",
+    "stage_b.solver_version",
+    "stage_b.brain_model_id",
+    "stage_b.mesh_hash",
+    "stage_b.material_set_id",
+    "stage_b.primary_fibre_orientation_source",
+    "stage_b.skull_boundary_set",
+    "stage_b.base_feb_path",
+    "lock_rule"
+  ],
+  "stage_a": {
+    "adapter": "LSDynaVivaPlusAdapter",
+    "real_execution_allowed": false,
+    "requires": [
+      "VIVAPLUS_ROOT",
+      "LSDYNA_BIN",
+      "BALL_MODEL_ROOT"
+    ]
+  },
+  "stage_b": {
+    "adapter": "FEBioBrainAdapter",
+    "real_execution_allowed": false,
+    "requires": [
+      "FEBIO_BIN",
+      "BRAIN_MODEL_ROOT"
+    ]
+  },
+  "locked_run_input": {
+    "protocol_version": "1.0",
+    "run_id": "C17",
+    "run_class": "Core",
+    "training_use": "TRAIN",
+    "locked_input": true,
+    "ball": {
+      "mass_kg": 0.43833,
+      "velocity_ms": 20.3,
+      "pressure_atm": 1.02,
+      "initial_velocity_vector_ms": [
+        -17.82281009,
+        -0.09332087,
+        9.71744472
+      ]
+    },
+    "impact_geometry": {
+      "theta_vertical_deg": 28.6,
+      "phi_lateral_deg": -0.3,
+      "contact_y_mm": 15.0,
+      "contact_z_mm": 20.0,
+      "contact_x_mm": null,
+      "contact_x_rule": "Derived from anterior facial surface at (y,z) on locked mesh",
+      "direction_unit_vector": [
+        -0.8779709403,
+        -0.0045970871,
+        0.4786918579
+      ]
+    },
+    "neck": {
+      "state": "Low"
+    },
+    "models": {
+      "head_orientation": "N0_neutral_reference",
+      "head_model_id": "LOCKED_HEAD_MODEL_TBD",
+      "neck_model_id": "LOCKED_NECK_MODEL_TBD",
+      "ball_model_id": "DEFORMABLE_BALL_MODEL_TBD",
+      "material_set_id": "VALIDATED_MATERIAL_SET_TBD"
+    },
+    "derived_reference": {
+      "kinetic_energy_J": 90.315705,
+      "momentum_kgms": 8.898099,
+      "flight_time_2m_s": 0.09852217
+    }
+  }
+}

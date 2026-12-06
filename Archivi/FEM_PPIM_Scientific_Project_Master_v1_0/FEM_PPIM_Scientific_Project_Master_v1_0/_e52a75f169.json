@@ -1,0 +1,8 @@
+{
+  "version": "1.0",
+  "primary_ppim_fibre_source": "LOCK_BEFORE_FUTURE_DMRI_ABNORMALITY_UNBLINDING",
+  "secondary_subject_specific_fibre_projection": true,
+  "clinical_holdout_visible_during_confirmatory_fit": false,
+  "validation_runs_training_use": false,
+  "monte_carlo_after_validation_only": true
+}

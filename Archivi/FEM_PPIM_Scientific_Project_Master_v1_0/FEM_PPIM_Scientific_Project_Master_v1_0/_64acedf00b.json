@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "review_status",
+    "reviewed_by",
+    "head_cg_output_mapping",
+    "facial_contact_surface_mapping"
+  ],
+  "properties": {
+    "review_status": {
+      "const": "REVIEWED_AND_LOCKABLE"
+    },
+    "reviewed_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "review_note": {
+      "type": "string"
+    },
+    "head_cg_output_mapping": {
+      "type": "object",
+      "required": [
+        "label",
+        "source_file",
+        "coordinate_system_id",
+        "history_node_ids"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_file": {
+          "type": "string",
+          "minLength": 1
+        },
+        "coordinate_system_id": {
+          "type": [
+            "integer",
+            "string"
+          ]
+        },
+        "history_node_ids": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          }
+        },
+        "evidence_note": {
+          "type": "string"
+        }
+      }
+    },
+    "facial_contact_surface_mapping": {
+      "type": "object",
+      "required": [
+        "contact_include_path",
+        "contact_set_id",
+        "surface_definition",
+        "evidence_note"
+      ],
+      "properties": {
+        "contact_include_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contact_set_id": {
+          "type": [
+            "integer",
+            "string"
+          ]
+        },
+        "surface_definition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_note": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "recommended_control_cards_path": {
+      "type": "string"
+    }
+  }
+}

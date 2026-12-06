@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+demo_output/
+real_outputs/
+external_models/*
+!external_models/README.md
+*.d3plot*
+*.xplt
+*.log

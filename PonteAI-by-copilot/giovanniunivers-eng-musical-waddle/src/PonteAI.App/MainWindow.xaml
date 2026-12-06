@@ -1,0 +1,290 @@
+<Window x:Class="PonteAI.App.MainWindow"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+                 Title="POINT" Height="820" Width="1180"
+                 MinHeight="620" MinWidth="900"
+                 WindowStartupLocation="CenterScreen">
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <TextBlock Text="POINT — PowerShell e assistenti, con approvazione umana"
+                   FontSize="20" FontWeight="SemiBold" Margin="4,4,4,14" />
+        <TabControl x:Name="MainNavigation" Grid.Row="1">
+            <TabItem Header="Flusso automatico" IsSelected="True">
+                <Grid Margin="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="350" />
+                        <ColumnDefinition Width="18" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel x:Name="WorkflowConfiguration">
+                            <TextBlock Text="PowerShell di sessione" FontWeight="SemiBold" Margin="4,4,4,2" />
+                            <ComboBox x:Name="WorkflowPowerShellModeBox" SelectedIndex="0" Margin="4"
+                                      AutomationProperties.Name="Procedura PowerShell di sessione">
+                                <ComboBoxItem Content="Nessuna procedura" />
+                                <ComboBoxItem Content="Verifica 3D Slicer" />
+                                <ComboBoxItem Content="Script PowerShell locale" />
+                            </ComboBox>
+                            <Button x:Name="ChooseWorkflowPowerShellButton" Content="Scegli e autorizza .ps1"
+                                    Click="ChooseWorkflowPowerShell_Click" HorizontalAlignment="Left" Visibility="Collapsed" />
+                            <TextBlock x:Name="WorkflowPowerShellSelection" Margin="4" TextWrapping="Wrap" />
+                            <Separator Margin="4,4,4,8" />
+                            <TextBlock Text="Gemini nel profilo Chrome POINT" FontWeight="SemiBold" Margin="4,4,4,2" />
+                            <WrapPanel>
+                                <Button Content="Avvia Chrome POINT" Click="StartChrome_Click" />
+                                <Button Content="Collega CDP" Click="ConnectBrowser_Click" />
+                                <Button Content="Aggiorna schede" Click="RefreshBrowserPages_Click" />
+                            </WrapPanel>
+                            <ComboBox x:Name="WorkflowGeminiBox" DisplayMemberPath="DisplayName" Margin="4,4,4,0"
+                                      AutomationProperties.Name="Conversazione Gemini" />
+                            <TextBlock x:Name="WorkflowBrowserStatus" Margin="4,4,4,10" TextWrapping="Wrap"
+                                       Text="Lascia aperta una sola pagina iniziale di Gemini oppure aggiorna le schede e scegli una conversazione." />
+                            <Separator Margin="4" />
+                            <TextBlock Text="Endpoint di generazione Hugging Face" Margin="4,8,4,0" />
+                            <TextBox x:Name="WorkflowEndpointBox" AutomationProperties.Name="Endpoint di generazione Hugging Face" />
+                            <TextBlock Text="Modello Hugging Face" Margin="4,4,4,0" />
+                            <TextBox x:Name="WorkflowModelBox" AutomationProperties.Name="Modello Hugging Face" />
+                            <Separator Margin="4,8" />
+                            <TextBlock Text="Documento locale facoltativo" Margin="4,4,4,0" />
+                            <WrapPanel>
+                                <Button Content="Scegli file" Click="ChooseWorkflowFile_Click" />
+                                <Button x:Name="ClearWorkflowFileButton" Content="Rimuovi" Click="ClearWorkflowFile_Click" IsEnabled="False" />
+                            </WrapPanel>
+                            <TextBlock x:Name="WorkflowFileStatus" Margin="4" TextWrapping="Wrap" Text="Nessun file selezionato." />
+                            <TextBlock Margin="4" TextWrapping="Wrap"
+                                       Text="Con un file di testo o Markdown, POINT invia a Hugging Face il contenuto per cercare i passaggi pertinenti. La revisione di Hugging Face passa poi a Gemini." />
+                        </StackPanel>
+                    </ScrollViewer>
+                    <Grid Grid.Column="2">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" MinHeight="70" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="2*" MinHeight="120" />
+                        </Grid.RowDefinitions>
+                        <Label Content="Incarico per Gemini e Hugging Face" Target="{Binding ElementName=WorkflowTaskBox}" FontWeight="SemiBold" />
+                        <TextBox x:Name="WorkflowTaskBox" Grid.Row="1" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" />
+                        <WrapPanel Grid.Row="2">
+                            <Button x:Name="StartWorkflowButton" Content="Avvia flusso" Click="StartWorkflow_Click" FontWeight="SemiBold" />
+                            <Button x:Name="RunPowerShellOnlyButton" Content="Esegui solo PowerShell"
+                                    Click="RunPowerShellOnly_Click" IsEnabled="False" />
+                            <Button Content="Apri PowerShell" Click="OpenPowerShell_Click" />
+                            <Button x:Name="CancelWorkflowButton" Content="Annulla" Click="CancelWorkflow_Click" IsEnabled="False" />
+                        </WrapPanel>
+                        <StackPanel Grid.Row="3" Margin="4,4,4,8">
+                            <ProgressBar x:Name="WorkflowProgressBar" Height="5" Minimum="0" Maximum="1" />
+                            <TextBlock x:Name="WorkflowStatus" Margin="0,6,0,0" TextWrapping="Wrap"
+                                       Text="Gemini prepara la risposta, Hugging Face la rivede e Gemini produce il risultato finale." />
+                            <TextBlock x:Name="WorkflowPowerShellStatus" TextWrapping="Wrap" />
+                        </StackPanel>
+                        <TextBlock Grid.Row="4" Text="Risultato finale" FontWeight="SemiBold" Margin="4,4,4,0" />
+                        <TextBox x:Name="WorkflowOutputBox" Grid.Row="5" IsReadOnly="True" AcceptsReturn="True"
+                                 TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Risultato finale" />
+                    </Grid>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Panoramica">
+                <StackPanel Margin="16">
+                    <TextBlock Text="Stato del ponte" FontSize="18" FontWeight="SemiBold" />
+                    <TextBlock x:Name="DashboardStatus" TextWrapping="Wrap" Margin="4,12" />
+                    <TextBlock Text="Regola attiva: ogni comando PowerShell richiede approvazione esplicita. Nessuna elevazione automatica."
+                               TextWrapping="Wrap" Margin="4,8" />
+                </StackPanel>
+            </TabItem>
+            <TabItem Header="Chat API">
+                <Grid Margin="12">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="2*" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="3*" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Orientation="Horizontal">
+                        <ComboBox x:Name="ProviderBox" Width="180" SelectedIndex="0">
+                            <ComboBoxItem Content="Hugging Face" />
+                            <ComboBoxItem Content="OpenRouter" />
+                        </ComboBox>
+                        <TextBox x:Name="ModelBox" Width="430" Text="Qwen/Qwen3-235B-A22B-Instruct-2507" />
+                    </StackPanel>
+                    <TextBox x:Name="ApiPromptBox" Grid.Row="1" Height="80" AcceptsReturn="True"
+                             TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                             ToolTip="Scrivi un messaggio al modello selezionato" />
+                    <DockPanel Grid.Row="2" VerticalAlignment="Top">
+                        <Button x:Name="SendApiPromptButton" Content="Invia al modello" Click="SendApiPrompt_Click" />
+                        <TextBlock x:Name="ApiStatus" VerticalAlignment="Center" Margin="8" TextWrapping="Wrap" />
+                    </DockPanel>
+                    <TextBlock Grid.Row="3" Text="Risposta e richieste di comando" FontWeight="SemiBold" Margin="4" />
+                    <TextBox x:Name="ApiOutputBox" Grid.Row="4" IsReadOnly="True" AcceptsReturn="True"
+                             TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" />
+                </Grid>
+            </TabItem>
+            <TabItem x:Name="ProjectTab" Header="Progetto">
+                <Grid Margin="12">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="2*" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="Crea un documento per il progetto" FontSize="18" FontWeight="SemiBold" />
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,8,0,0">
+                        <ComboBox x:Name="ProjectProviderBox" Width="180" SelectedIndex="0">
+                            <ComboBoxItem Content="OpenRouter" />
+                            <ComboBoxItem Content="Endpoint Hugging Face" />
+                        </ComboBox>
+                        <TextBlock Text="Modello:" VerticalAlignment="Center" Margin="12,0,4,0" />
+                        <TextBox x:Name="ProjectModelBox" Width="390" Text="openrouter/auto" />
+                    </StackPanel>
+                    <TextBlock Grid.Row="2" Margin="0,8,0,2" Text="URL endpoint Hugging Face (solo per questo provider; server Chat Completions compatibile):" />
+                    <TextBox x:Name="ProjectEndpointBox" Grid.Row="3" ToolTip="URL HTTPS dell'endpoint dedicato Hugging Face" />
+                    <DockPanel Grid.Row="4" Margin="0,8,0,0">
+                        <Button DockPanel.Dock="Right" Content="Scegli cartella" Click="ChooseProjectDirectory_Click" />
+                        <TextBox x:Name="ProjectDirectoryBox" ToolTip="Cartella di progetto esistente" />
+                    </DockPanel>
+                    <TextBox x:Name="ProjectInstructionBox" Grid.Row="5" Margin="0,8,0,0" AcceptsReturn="True"
+                             TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                             ToolTip="Incarico da inviare al provider scelto" />
+                    <TextBlock Grid.Row="6" TextWrapping="Wrap" Margin="0,8"
+                               Text="Vengono inviati solo l'incarico e il modello scelto. Verrà creato un nuovo documento Markdown, senza eseguire comandi o sovrascrivere file. Chiavi: OPENROUTER_API_KEY o HF_TOKEN nell'ambiente. L'uso del provider può avere un costo." />
+                    <StackPanel Grid.Row="7" Orientation="Horizontal">
+                        <Button x:Name="RunProjectTaskButton" Content="Avvia incarico" Click="RunProjectTask_Click" />
+                        <TextBlock x:Name="ProjectStatus" Margin="8" VerticalAlignment="Center" TextWrapping="Wrap" />
+                    </StackPanel>
+                    <TextBox x:Name="ProjectResultBox" Grid.Row="8" IsReadOnly="True" AcceptsReturn="True"
+                             TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                             ToolTip="Percorso del documento creato" />
+                </Grid>
+            </TabItem>
+            <TabItem Header="Approvazioni">
+                <Grid Margin="12">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="2*" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="Aggiorna coda" Click="RefreshApprovals_Click" />
+                        <Button Content="Salva modifica" Click="SaveCommandEdit_Click" />
+                        <Button Content="Approva ed esegui" Click="Approve_Click" />
+                        <Button Content="Rifiuta" Click="Deny_Click" />
+                    </StackPanel>
+                    <ListBox x:Name="ApprovalList" Grid.Row="1" DisplayMemberPath="Script"
+                             SelectionChanged="ApprovalList_SelectionChanged" />
+                    <TextBlock Grid.Row="2" Text="Script modificabile prima dell'approvazione" Margin="4" />
+                    <TextBox x:Name="ApprovalScriptEditor" Grid.Row="3" AcceptsReturn="True"
+                             TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" />
+                </Grid>
+            </TabItem>
+            <TabItem Header="Registro">
+                <Grid Margin="12">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="2*" />
+                    </Grid.RowDefinitions>
+                    <Button HorizontalAlignment="Left" Content="Aggiorna registro" Click="RefreshAudit_Click" />
+                    <ListBox x:Name="AuditList" Grid.Row="1" DisplayMemberPath="Decision"
+                             SelectionChanged="AuditList_SelectionChanged" />
+                    <TextBox x:Name="AuditDetails" Grid.Row="2" IsReadOnly="True" AcceptsReturn="True"
+                             TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" />
+                </Grid>
+            </TabItem>
+            <TabItem Header="Canali browser">
+                <Grid Margin="12">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="2*" />
+                        <RowDefinition Height="2*" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <StackPanel x:Name="BrowserSetupActions" Orientation="Horizontal">
+                        <Button Content="Avvia Chrome POINT" Click="StartChrome_Click" />
+                        <Button Content="Collega CDP" Click="ConnectBrowser_Click" />
+                        <Button Content="Aggiorna schede" Click="RefreshBrowserPages_Click" />
+                    </StackPanel>
+                    <ComboBox x:Name="BrowserConversationBox" Grid.Row="1" DisplayMemberPath="DisplayName"
+                              SelectionChanged="BrowserConversationBox_SelectionChanged"
+                              ToolTip="Scegli una scheda e la conversazione attualmente aperta" />
+                    <TextBox x:Name="BrowserPromptBox" Grid.Row="2" Height="54" AcceptsReturn="True"
+                             TextWrapping="Wrap" ToolTip="Messaggio da inviare alla scheda selezionata" />
+                    <StackPanel Grid.Row="3" VerticalAlignment="Top">
+                        <WrapPanel x:Name="BrowserMessageActions">
+                            <Button Content="Invia alla chat selezionata" Click="SendBrowserPrompt_Click" />
+                            <Button Content="Invia a nuova chat Gemini" Click="SendNewGeminiPrompt_Click"
+                                    ToolTip="Apri gemini.google.com/app in una sola scheda del Chrome POINT già collegato." />
+                            <Button Content="Leggi proposta dalla chat" Click="ReadBrowserProposal_Click" />
+                            <Button Content="Diagnostica ChatGPT" Click="DiagnoseChatGpt_Click" />
+                        </WrapPanel>
+                        <TextBlock x:Name="BrowserStatus" Margin="4,4,4,8" TextWrapping="Wrap"
+                                   Text="Avvia Chrome POINT, apri Gemini o un’altra chat nel profilo POINT, poi collega CDP." />
+                    </StackPanel>
+                    <TextBox x:Name="BrowserOutputBox" Grid.Row="4" IsReadOnly="True" AcceptsReturn="True"
+                             TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" />
+                    <Grid Grid.Row="5" Margin="0,8">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <TextBox x:Name="BrowserProposalBox" IsReadOnly="True" AcceptsReturn="True"
+                                 TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                                 ToolTip="Messaggio completo e operazione predefinita da esaminare localmente" />
+                        <StackPanel x:Name="BrowserDecisionActions" Grid.Row="1" Orientation="Horizontal">
+                            <Button x:Name="ApproveBrowserProposalButton" Content="Approva operazione" Click="ApproveBrowserProposal_Click" IsEnabled="False" />
+                            <Button x:Name="RejectBrowserProposalButton" Content="Rifiuta operazione" Click="RejectBrowserProposal_Click" IsEnabled="False" />
+                            <TextBlock x:Name="BrowserDecisionOutput" Margin="8" VerticalAlignment="Center" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Grid>
+                    <Grid x:Name="BrowserReplyActions" Grid.Row="6">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="3*" />
+                            <ColumnDefinition Width="2*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBox x:Name="BrowserReplyBox" Height="34" MaxLength="280"
+                                     ToolTip="Scrivi una sola riga breve e non sensibile; non viene inserito alcun output locale"
+                                     TextChanged="BrowserReplyBox_TextChanged" IsEnabled="False" />
+                            <TextBox x:Name="BrowserReplyPreviewBox" IsReadOnly="True" IsReadOnlyCaretVisible="True"
+                                     TextWrapping="Wrap" Text="Risposta vuota: prima approva o rifiuta una proposta." />
+                        </StackPanel>
+                        <TextBlock Grid.Column="1" Text="Non inserire dati personali, credenziali o output locale. Massimo 280 caratteri."
+                                   TextWrapping="Wrap" VerticalAlignment="Center" Margin="10,0" />
+                        <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                            <Button x:Name="PreviewBrowserReplyButton" Content="Anteprima risposta" Click="PreviewBrowserReply_Click" IsEnabled="False" />
+                            <Button x:Name="SendBrowserReplyButton" Content="Conferma e invia" Click="SendBrowserReply_Click" IsEnabled="False" />
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Integrazioni MCP">
+                <Grid Margin="12">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="Server MCP POINT — accessibile solo dal PC locale" FontWeight="SemiBold" />
+                    <Button Grid.Row="1" HorizontalAlignment="Left" Content="Copia configurazione JSON" Click="CopyMcpConfig_Click" />
+                    <TextBox x:Name="McpConfigBox" Grid.Row="2" IsReadOnly="True" AcceptsReturn="True"
+                             TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" />
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>

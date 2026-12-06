@@ -1,0 +1,51 @@
+{
+  "architecture_version": "1.0",
+  "status": "PRIMARY_METHOD_SELECTION",
+  "stage_A": {
+    "model": "VIVA+ v2.0.2 50M-standing",
+    "reference_solver": "LS-DYNA explicit",
+    "purpose": [
+      "deformable ball-face contact",
+      "head-neck kinematics",
+      "head CoG linear acceleration",
+      "angular velocity",
+      "angular acceleration",
+      "cervical response",
+      "6DOF skull motion export"
+    ]
+  },
+  "stage_B": {
+    "model": "subject-specific MRI-derived FE head model",
+    "solver": "FEBio structural dynamics",
+    "driving_condition": "prescribed skull 6DOF kinematics from Stage A",
+    "target_outputs": [
+      "MPS",
+      "MPSR",
+      "AFS",
+      "AFSR",
+      "intracranial pressure",
+      "stress",
+      "tract_specific_strain"
+    ],
+    "fidelity_levels": {
+      "B0": "template geometry + template fiber orientation; development only",
+      "B1": "subject-specific morphology + mapped template fibers",
+      "B2": "subject-specific morphology + subject-specific dMRI/FOD fibers; preferred confirmatory"
+    }
+  },
+  "coupling": {
+    "required_time_series": [
+      "translation_xyz",
+      "rotation_or_quaternion",
+      "linear_velocity_xyz",
+      "angular_velocity_xyz",
+      "linear_acceleration_xyz",
+      "angular_acceleration_xyz"
+    ],
+    "required_transform": "T_stageA_to_subjectT1_stageB"
+  },
+  "alternatives": {
+    "OpenRadioss": "exploratory secondary Stage-A solver after compatibility audit and LS-DYNA benchmark",
+    "FEBio_explicit": "not selected for confirmatory Stage-A ball impact; experimental explicit feature"
+  }
+}

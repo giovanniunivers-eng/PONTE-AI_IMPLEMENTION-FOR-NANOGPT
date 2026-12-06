@@ -1,0 +1,64 @@
+{
+  "protocol_version": "1.0",
+  "status": "TEMPLATE_NOT_YET_EXECUTED",
+  "run_matrix_file": "FEM_48_Run_Matrix_v1_0.csv",
+  "run_counts": {
+    "Core": 36,
+    "Anchor": 6,
+    "Validation": 6,
+    "Training": 42
+  },
+  "validation_runs": [
+    "V01",
+    "V02",
+    "V03",
+    "V04",
+    "V05",
+    "V06"
+  ],
+  "primary_bridge": "tract-wise probabilistic AFS burden vs normative dMRI deviation",
+  "ppim_required_outputs": [
+    "PPIM_AFS_v1.0.nii.gz",
+    "PPIM_MPS_v1.0.nii.gz",
+    "PPIM_MPSR_v1.0.nii.gz",
+    "PPIM_Consensus_v1.0.nii.gz",
+    "PPIM_Uncertainty_v1.0.nii.gz"
+  ],
+  "locked_threshold_grid": {
+    "CSDM_strain": [
+      0.1,
+      0.15,
+      0.2,
+      0.25
+    ],
+    "PPIM_display_percentiles": [
+      50,
+      75,
+      90,
+      95,
+      99
+    ],
+    "spatial_overlap_percentiles": [
+      5,
+      10,
+      15,
+      20
+    ]
+  },
+  "clinical_holdout": {
+    "status": "LOCKED",
+    "items": [
+      "Left centrum semiovale foci — precise coordinates withheld from FEM calibration",
+      "Right frontal cortico-subcortical focus — precise coordinates withheld from FEM calibration"
+    ]
+  },
+  "hashes": {
+    "protocol_document_sha256": null,
+    "run_matrix_sha256": null,
+    "mesh_sha256": null,
+    "surrogate_sha256": null,
+    "ppim_afs_sha256": null,
+    "ppim_consensus_sha256": null
+  },
+  "notes": "Populate hashes and exact model IDs before confirmatory execution. New analyses after unblinding must be labelled exploratory."
+}

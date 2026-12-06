@@ -1,0 +1,10 @@
+{
+  "name": "giogio-local-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@modelcontextprotocol/server-filesystem": "2.3.0",
+    "@imrrd/powershell-mcp": "0.8.0"
+  }
+}

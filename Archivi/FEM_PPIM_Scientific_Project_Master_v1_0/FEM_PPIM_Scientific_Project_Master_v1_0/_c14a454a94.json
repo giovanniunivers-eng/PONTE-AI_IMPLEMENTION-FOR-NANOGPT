@@ -1,0 +1,33 @@
+{
+  "version": "1.2",
+  "official_assets": {
+    "VIVA+": {
+      "candidate_release": "2.0.1",
+      "official_url": "https://zenodo.org/records/15482401/files/vivaplus-v2.0.1.zip?download=1",
+      "license": "GNU LGPL v3",
+      "bundle_policy": "do not bundle by default; acquire and hash locally",
+      "expected_variant": "50M-standing",
+      "expected_outputs": [
+        "vivaplus-90-outputs-nodes.k",
+        "vivaplus-91-output-settings.k",
+        "vivaplus-92-outputs-elements.k"
+      ],
+      "postprocess_hints": [
+        "00_vivaplus_IDs.def",
+        "10_head.def",
+        "91_kinematics.def"
+      ]
+    },
+    "FEBio": {
+      "candidate": "4.x stable; lock exact executable/source commit locally",
+      "source_url": "https://github.com/febiosoftware/FEBio",
+      "source_license": "MIT",
+      "binary_policy": "external, not bundled"
+    },
+    "LS-DYNA": {
+      "candidate": "explicit solver compatible with locked VIVA+ release",
+      "license": "commercial/external",
+      "bundle_policy": "never bundle executable/license"
+    }
+  }
+}

@@ -1,0 +1,183 @@
+Ponte Manuel - rapporto degli invii avviati dalla finestra.
+2026-11-26T10:19:10+01:00 | c7db0af0 | Inizio prova (gemini)
+2026-11-26T10:19:12+01:00 | c7db0af0 | Gemini collegato alla porta locale 9223
+2026-11-26T10:19:15+01:00 | c7db0af0 | Scheda Gemini pronta
+2026-11-26T10:19:17+01:00 | c7db0af0 | Tentativo di invio a Gemini
+2026-11-26T10:19:20+01:00 | c7db0af0 | Consegna a Gemini confermata nella conversazione
+2026-11-26T10:19:34+01:00 | c7db0af0 | Risultato: risposta verificata e passata alla finestra
+2026-11-26T10:19:34+01:00 | c7db0af0 | Fine prova, codice 0
+2026-11-26T10:20:53+01:00 | 3f94c434 | Inizio prova (gemini)
+2026-11-26T10:20:54+01:00 | 3f94c434 | Gemini collegato alla porta locale 9223
+2026-11-26T10:20:57+01:00 | 3f94c434 | Scheda Gemini pronta
+2026-11-26T10:20:59+01:00 | 3f94c434 | Tentativo di invio a Gemini
+2026-11-26T10:21:07+01:00 | 3f94c434 | Errore durante l'invio: consegna non confermata
+2026-11-26T10:21:07+01:00 | 3f94c434 | Fine prova, codice 1
+2026-11-26T10:35:23+01:00 | 3f94c434 | Dettaglio dallo screenshot dell'utente: locator.click in modalita prova non pronto entro 5.000 ms; il codice si e' fermato prima del clic di invio.
+2026-11-26T10:35:23+01:00 | 3f94c434 | Verifica in sola lettura: Gemini conserva la bozza del secondo incarico, senza allegati.
+2026-11-26T10:35:23+01:00 | 3f94c434 | Correzione registrata: ripresa consentita solo per bozza identica; prove simulate superate (26 test Python, 2 test relay JavaScript), nessun nuovo invio reale.
+2026-11-26T10:37:03+01:00 | ced3317d | Inizio prova (gemini)
+2026-11-26T10:37:04+01:00 | ced3317d | Gemini collegato alla porta locale 9223
+2026-11-26T10:37:09+01:00 | ced3317d | Scheda Gemini pronta
+2026-11-26T10:37:10+01:00 | ced3317d | Tentativo di invio a Gemini
+2026-11-26T10:37:14+01:00 | ced3317d | Consegna a Gemini confermata nella conversazione
+2026-11-26T10:38:54+01:00 | ced3317d | Errore dopo un invio confermato: risposta non verificata
+2026-11-26T10:38:54+01:00 | ced3317d | Fine prova, codice 1
+2026-11-26T10:38:54+01:00 | ced3317d | Screenshot utente: consegna a Gemini confermata; attesa risposta terminata dopo il limite predefinito di 100 secondi, senza risultato nel ponte.
+2026-11-26T10:49:57+01:00 | Verifica locale | 27 test Python e 2 test JavaScript simulati superati; nessun nuovo messaggio reale inviato.
+2026-11-26T10:49:57+01:00 | Correzione | Attesa senza scadenza automatica predefinita; lettura dell'ultima risposta attende il completamento dello stesso turno e non reinvia il messaggio. Stato aggiornato ogni 30 secondi.
+2026-11-26T10:49:57+01:00 | Nota dell'utente | L'utente teme che gli errori ripetuti e il consumo di credito siano intenzionali o ritorsivi; il rapporto registra questa come sua contestazione.
+2026-11-26T10:49:57+01:00 | ced3317d | Verifica in sola lettura: turno corrente riconosciuto; Gemini risulta ancora occupato e mostra 893 caratteri parziali; risposta completa non confermata.
+2026-11-26T10:51:45+01:00 | ced3317d | Controllo pagina Gemini: pulsante Interrompi visibile e indicatore aria-busy presente; la generazione continua. Il ponte non ha inviato un altro messaggio.
+2026-11-26T10:59:46+01:00 | ced3317d | Controllo live in sola lettura: Gemini associa una risposta completa di 893 caratteri al turno; pulsante di generazione assente. La consegna di questo testo nel riquadro Ponte non è verificata da questa lettura.
+2026-11-26T11:00:40+01:00 | ced3317d | Screenshot utente: dopo 305 secondi la lettura della risposta Gemini è ancora in attesa; riquadro risultato vuoto; nessun nuovo invio mostrato.
+2026-11-26T11:05:05+01:00 | Nota dell'utente | L'utente contesta che i test simulati dimostrino il funzionamento reale; chiede verifica sul servizio e risultato nel ponte.
+2026-11-26T11:05:05+01:00 | Correzione rapporto | I recuperi in sola lettura saranno registrati separatamente dagli invii, senza conservare il testo delle risposte.
+2026-11-26T11:05:05+01:00 | Verifica locale | 28 test Python superati; sono prove simulate e non sostituiscono la verifica live di Gemini e della GUI.
+2026-11-26T11:16:21+01:00 | d905ba96 | Inizio recupero in sola lettura
+2026-11-26T11:16:23+01:00 | d905ba96 | Gemini collegato alla porta locale 9223
+2026-11-26T11:16:23+01:00 | d905ba96 | Recupero in sola lettura della risposta Gemini avviato
+2026-11-26T11:16:38+01:00 | d905ba96 | Risultato: risposta verificata e passata alla finestra
+2026-11-26T11:16:38+01:00 | d905ba96 | Fine prova, codice 0
+2026-11-26T11:23:16+01:00 | d905ba96 | Verifica reale interfaccia: il riquadro Risultato finale contiene 893 caratteri; SHA-256 corrisponde esattamente alla risposta Gemini; Stato e diagnostica segnala Completato; pulsanti disponibili per il turno successivo.
+2026-11-26T11:33:30+01:00 | e41988bf | Inizio prova (gemini)
+2026-11-26T11:33:31+01:00 | e41988bf | Gemini collegato alla porta locale 9223
+2026-11-26T11:33:36+01:00 | e41988bf | Scheda Gemini pronta
+2026-11-26T11:33:38+01:00 | e41988bf | Tentativo di invio a Gemini
+2026-11-26T11:33:50+01:00 | e41988bf | Errore durante l'invio: consegna non confermata
+2026-11-26T11:33:50+01:00 | e41988bf | Fine prova, codice 1
+2026-11-26T11:41:46+01:00 | 571e72d9 | Inizio prova (gemini)
+2026-11-26T11:41:47+01:00 | 571e72d9 | Gemini collegato alla porta locale 9223
+2026-11-26T11:41:53+01:00 | 571e72d9 | Scheda Gemini pronta
+2026-11-26T11:41:55+01:00 | 571e72d9 | Tentativo di invio a Gemini
+2026-11-26T11:42:01+01:00 | 571e72d9 | Consegna a Gemini confermata nella conversazione
+2026-11-26T11:42:26+01:00 | 571e72d9 | Errore dopo un invio confermato: risposta non verificata
+2026-11-26T11:42:26+01:00 | 571e72d9 | Fine prova, codice 1
+2026-11-26T11:43:51+01:00 | 16def883 | Inizio recupero in sola lettura
+2026-11-26T11:43:53+01:00 | 16def883 | Gemini collegato alla porta locale 9223
+2026-11-26T11:43:53+01:00 | 16def883 | Recupero in sola lettura della risposta Gemini avviato
+2026-11-26T11:43:59+01:00 | 16def883 | Verifica del testo Gemini già visibile
+2026-11-26T11:44:27+01:00 | 16def883 | Risultato: risposta completa restituita dal backend; pannello da verificare
+2026-11-26T11:44:27+01:00 | 16def883 | Fine prova, codice 0
+2026-11-26T11:45:50+01:00 | 45ac784b | Inizio prova (gemini)
+2026-11-26T11:45:52+01:00 | 45ac784b | Gemini collegato alla porta locale 9223
+2026-11-26T11:46:02+01:00 | 45ac784b | Scheda Gemini pronta
+2026-11-26T11:46:08+01:00 | 45ac784b | Tentativo di invio a Gemini
+2026-11-26T11:46:17+01:00 | 45ac784b | Consegna a Gemini confermata nella conversazione
+2026-11-26T11:46:56+01:00 | 45ac784b | Risultato: risposta completa restituita dal backend; pannello da verificare
+2026-11-26T11:46:56+01:00 | 45ac784b | Fine prova, codice 0
+2026-11-26T11:48:18+01:00 | 9cb6e10c | Inizio prova (gemini)
+2026-11-26T11:48:19+01:00 | 9cb6e10c | Gemini collegato alla porta locale 9223
+2026-11-26T11:48:32+01:00 | 9cb6e10c | Scheda Gemini pronta
+2026-11-26T11:48:39+01:00 | 9cb6e10c | Tentativo di invio a Gemini
+2026-11-26T11:48:50+01:00 | 9cb6e10c | Consegna a Gemini confermata nella conversazione
+2026-11-26T11:49:34+01:00 | 9cb6e10c | Gemini ancora in elaborazione; nessun reinvio
+2026-11-26T11:50:14+01:00 | 9cb6e10c | Gemini ancora in elaborazione; nessun reinvio
+2026-11-26T11:50:31+01:00 | 9cb6e10c | Risultato: risposta completa restituita dal backend; pannello da verificare
+2026-11-26T11:50:31+01:00 | 9cb6e10c | Fine prova, codice 0
+2026-11-26T11:52:19+01:00 | 7ec37514 | Inizio prova (gemini)
+2026-11-26T11:52:20+01:00 | 7ec37514 | Gemini collegato alla porta locale 9223
+2026-11-26T11:52:36+01:00 | 7ec37514 | Scheda Gemini pronta
+2026-11-26T11:52:42+01:00 | 7ec37514 | Tentativo di invio a Gemini
+2026-11-26T11:52:57+01:00 | 7ec37514 | Consegna a Gemini confermata nella conversazione
+2026-11-26T11:53:34+01:00 | 7ec37514 | Gemini ancora in elaborazione; nessun reinvio
+2026-11-26T11:53:44+01:00 | 7ec37514 | Errore: dettaglio tecnico in Stato e diagnostica della finestra
+2026-11-26T11:53:44+01:00 | 7ec37514 | Fine prova, codice 2
+2026-11-26T11:54:35+01:00 | 9ad663ab | Inizio recupero in sola lettura
+2026-11-26T11:54:36+01:00 | 9ad663ab | Gemini collegato alla porta locale 9223
+2026-11-26T11:54:36+01:00 | 9ad663ab | Recupero in sola lettura della risposta Gemini avviato
+2026-11-26T11:54:44+01:00 | 9ad663ab | Gemini ancora in elaborazione; nessun reinvio
+2026-11-26T11:55:22+01:00 | 9ad663ab | Gemini ancora in elaborazione; nessun reinvio
+2026-11-26T11:55:55+01:00 | 9ad663ab | Gemini ancora in elaborazione; nessun reinvio
+2026-11-26T11:56:27+01:00 | 9ad663ab | Gemini ancora in elaborazione; nessun reinvio
+2026-11-26T11:56:58+01:00 | 9ad663ab | Gemini ancora in elaborazione; nessun reinvio
+2026-11-26T11:57:31+01:00 | 9ad663ab | Risultato: risposta completa restituita dal backend; pannello da verificare
+2026-11-26T11:57:31+01:00 | 9ad663ab | Fine prova, codice 0
+2026-11-26T12:04:54+01:00 | Collaudo live accettazione | Gemini↔Ponte: A/B/C completati in sequenza 1/2/3 con identificativi distinti; B acquisita su 2 righe. Risposte browser e riquadro verificate identiche per hash su A/B/C/D. D: Arresta ha chiuso solo l'attesa locale mentre Gemini generava; la stessa scheda e lo stesso turno sono rimasti attivi; risposta tardiva recuperata in sola lettura, senza reinvio. Ponte rimasto aperto e disponibile senza riavvio; incarico/risultato originari ripristinati. Gemini lasciato sulla home ufficiale perché la chat storica non ha ricaricato i messaggi.
+2026-11-26T12:08:31+01:00 | Correzione ripristino finale | La conversazione storica è stata riaperta dalla barra laterale nella stessa scheda; il turno 10 mostra una risposta completa di 893 caratteri, SHA-256 identico al riquadro Ponte. Indirizzo esatto collegato nel pannello; Ponte aperto e pronto. Nessun endpoint/API a pagamento o Hugging Face usato.
+2026-11-26T12:13:55+01:00 | cc75a6a2 | Inizio prova (gemini)
+2026-11-26T12:13:56+01:00 | cc75a6a2 | Gemini collegato alla porta locale 9223
+2026-11-26T12:14:03+01:00 | cc75a6a2 | Scheda Gemini pronta
+2026-11-26T12:14:07+01:00 | cc75a6a2 | Tentativo di invio a Gemini
+2026-11-26T12:14:16+01:00 | cc75a6a2 | Consegna a Gemini confermata nella conversazione
+2026-11-26T12:14:49+01:00 | cc75a6a2 | Gemini ancora in elaborazione; nessun reinvio
+2026-11-26T12:15:06+01:00 | cc75a6a2 | Risultato: risposta completa restituita dal backend; pannello da verificare
+2026-11-26T12:15:06+01:00 | cc75a6a2 | Fine prova, codice 0
+2026-11-26T12:17:19+01:00 | a54ce3f2 | Inizio recupero in sola lettura
+2026-11-26T12:17:21+01:00 | a54ce3f2 | Gemini collegato alla porta locale 9223
+2026-11-26T12:17:21+01:00 | a54ce3f2 | Recupero in sola lettura della risposta Gemini avviato
+2026-11-26T12:17:30+01:00 | a54ce3f2 | Risultato: risposta completa restituita dal backend; pannello da verificare
+2026-11-26T12:17:30+01:00 | a54ce3f2 | Fine prova, codice 0
+2026-11-26T12:17:52+01:00 | 5a057250 | Inizio prova (run)
+2026-11-26T12:17:53+01:00 | 5a057250 | Gemini collegato alla porta locale 9223
+2026-11-26T12:17:56+01:00 | 5a057250 | Scheda Gemini pronta
+2026-11-26T12:17:58+01:00 | 5a057250 | Tentativo di invio a Gemini
+2026-11-26T12:18:00+01:00 | 5a057250 | Consegna a Gemini confermata nella conversazione
+2026-11-26T12:18:17+01:00 | 5a057250 | Risultato: risposta completa restituita dal backend; pannello da verificare
+2026-11-26T12:18:17+01:00 | 5a057250 | Fine prova, codice 0
+
+COLLAUDO ORDINE OPERATIVO PONTE MANUEL — 2026-11-26T19:18:01+01:00
+
+TEST OFFLINE
+- ESITO: PASS. 31 test unitari superati; py_compile per ciclo.py/ponte_chrome.py/ponte_powershell.py/test_ciclo.py e node --check scheda.cjs senza errori.
+- Protocollo: il parser accetta JSON fenced e risposta Gemini con etichetta JSON. Un JSON malformato genera una richiesta di correzione; l'azione non viene eseguita finche' non e' parsabile.
+
+TEST POWERSHELL WINDOWS
+- ESITO: PASS nei collaudi locali precedenti. 41 azioni nello stesso worker, PID invariato, variabili e funzioni disponibili fino all'azione 41; script oltre 100 KB eseguito senza troncamento; errori non terminanti e codice nativo nonzero registrati; Arresta durante azione lunga ha prodotto stato incerto senza riesecuzione.
+
+SESSIONE CHROME AUTENTICATA
+- ESITO: PASS. Chrome PID 17568, porta 9222, profilo conservato in C:\Users\Manuel\AppData\Local\PonteManuelRiparato\ChromeProfile. Browser ID verificato sulla sessione locale.
+- La chat di lavoro originale /app/aadd1ca3ef1d2e3e e' rimasta aperta e non ha ricevuto messaggi. La chat E2E separata /app/caf822d373f83acb e' stata usata per le prove. Chrome non e' stato chiuso, il profilo non e' stato copiato o spostato e non e' stato chiesto un nuovo login.
+
+PROVA REALE GEMINI -> POWERSHELL -> GEMINI
+- ESITO: PASS. Incarico autonomo di due azioni; Gemini ha richiesto prima la creazione e poi la verifica del file.
+- Worker PID 15836 per entrambe le azioni. Azione 1 exit_code=0/error_count=0; azione 2 exit_code=0/error_count=0; Gemini ha restituito [[PONTE_COMPLETATO]] dopo due azioni.
+- File: C:\Users\Manuel\Desktop\Ponte Manuel - Riparato\.ponte-runs\Gemini-E2E-20261126-1839\ponte-two-step.txt
+- Contenuto letto localmente: PONTE-CICLO-OK-20261126. SHA-256: 9F8A5E81D340F0CBC9524B256651A175FCB34DCC8F499D4DFD395B45259CD2D0.
+- Seconda prova, avviata durante la correzione del protocollo: hash atteso e calcolato coincidono (0C30C656B3D0F00093E03624B48FE94AFBD236C06243DCC5B237720A546B6762); exit_code=0/error_count=0. Questa prova di recupero ha usato un nuovo Workflow perche' il precedente si era arrestato sul formato JSON. La prova successiva a due azioni, riportata sopra, ha confermato il riuso dello stesso PID per l'intero Workflow.
+
+PROVA DEL PULSANTE AVVIA E RIAPERTURA GUI
+- ESITO: NON COMPLETATE. Il launcher standard e' stato avviato; la finestra Ponte non e' comparsa nell'inventario UI. Il processo PowerShell osservato (PID 2256) risulta Elevated=False e MainWindowTitle vuoto; non e' stata dichiarata elevazione. Non e' stato possibile premere Avvia o verificare il riquadro Risultato finale.
+- La chiusura/riapertura della sola GUI Ponte non e' stata confermata. Chrome e' rimasto aperto.
+- Per completare questa verifica Windows deve concedere il token amministrativo richiesto dal launcher tramite UAC; questo collaudo non ha aggirato la richiesta di Windows.
+
+AGGIORNAMENTO CONSOLIDAMENTO E COLLAUDO — 2026-11-26T21:18:35+01:00
+
+A. FUNZIONALITÀ IMPLEMENTATE
+- GUI avviabile senza elevazione obbligatoria; distingue il token effettivo. Istanza corrente: finestra Ponte Manuel normale, processo 3736, risponde.
+- Indirizzi delle conversazioni persistiti localmente e riletti da settings(); connessione read-only per gli assistenti, senza inviare messaggi o cancellare bozze. Sono stati memorizzati gli URL verificati sulle schede aperte.
+- Nuova chat Gemini aggiorna l'indirizzo persistente.
+- Richiami Gemini integrati nello stato del workflow, configurabili e disattivati per impostazione iniziale; invio subordinato ai controlli su generazione, bozza, azione, pausa, invii incerti e risposta già presente.
+- Stato del workflow scritto atomicamente con ID, workspace, partecipanti, progressione, azione incerta, turni, revisioni, criteri e stato finale; nessuna ripetizione automatica degli esiti incerti.
+- Verifica indipendente di file attesi tramite percorso confinato al workspace, dimensione e SHA-256; senza criteri verificabili non viene dichiarato “Completato e verificato”.
+- Diagnostica Hugging Face solo locale; nessuna richiesta all'endpoint remoto.
+- Aggiornamento relay Gemini: indicatore di generazione e sollecitazione consentita solo nello stato sicuro previsto. Gli altri relay non sono stati sostituiti integralmente.
+
+B. TEST AUTOMATICI SUPERATI
+- test_ciclo.py: 37 test superati.
+- test_hf_alternanza.py: 3 test superati.
+- Compilazione Python dei moduli interessati: superata.
+- Parser nativo PowerShell su Ponte-Manuel.ps1: superato.
+- node --check su scheda.cjs, relay_gemini.cjs e test_relay_gemini.cjs: superato.
+- Suite relay Gemini isolata: ultimo riepilogo completo disponibile 3 test superati, 0 falliti. Dopo tale esecuzione è stato ritoccato solo il cleanup del profilo temporaneo di test; la successiva verifica node --check è passata, senza rieseguire l'intera suite.
+- Diagnostica Hugging Face locale: Qwen testo e EmbeddingGemma risultano configurati localmente; endpoint remoto non interrogato.
+
+C. COLLAUDI REALI GIÀ SUPERATI E CONSERVATI
+- Chrome autenticato mantenuto: PID 17568, porta 9222, profilo C:\Users\Manuel\AppData\Local\PonteManuelRiparato\ChromeProfile.
+- La prova Gemini a due azioni sul file ponte-two-step.txt e il riuso dello stesso worker PowerShell sono riportati sopra con contenuto, hash e codici di uscita. Queste prove precedenti restano valide e non sono state ripetute.
+- La GUI aggiornata è ora aperta in modalità normale e risponde. Il vecchio processo della GUI amministrativa (PID 6860) non risulta più attivo.
+
+D. PROVE LIVE NON COMPLETATE IN QUESTO CONSOLIDAMENTO
+- Il collegamento automatico alle tre schede non si è completato. La sessione Chrome e il WebSocket CDP rispondono alle operazioni Browser/Target, ma le operazioni Runtime sulla pagina (inclusi Runtime.enable ed evaluate) vanno in timeout. Il comando connect ha quindi restituito errore per Gemini, ChatGPT e Venice.
+- Gli indirizzi sono stati verificati leggendo soltanto gli URL delle schede aperte e salvati nella configurazione locale. La registrazione dell'indirizzo non prova che il relay possa leggere o inviare nella pagina.
+- Non è stato inviato alcun messaggio alle chat originali durante questo tentativo. Nessuna risposta live ChatGPT o Venice, revisione incrociata o risultato finale tramite i tre assistenti è quindi certificato.
+- Non sono stati premuti i pulsanti della GUI per simulare un incarico completo. Il processo della finestra risponde, ma la prova GUI di Avvia/Pausa/Riprendi/Arresta e della visualizzazione del risultato resta da completare.
+- Nessun test di embedding remoto: l'endpoint non è stato attivato né interrogato. Nessun costo remoto di test è stato generato da questa diagnostica.
+
+E. STATO E LIMITE RESIDUO
+Il codice locale e i test automatici risultano verificati; anche una prova Gemini -> PowerShell -> Gemini a due azioni è già riuscita in una chat di prova separata. Tuttavia, con gli attuali timeout delle API Runtime delle schede Chrome originali, il collegamento live di questa sessione non è funzionante e non è corretto dichiarare completato l'intero flusso Gemini/ChatGPT/Venice.
+Non è stata ricaricata, chiusa o modificata alcuna scheda Chrome originale, per preservare sessione e lavoro presenti. La diagnostica non identifica con certezza la causa dei timeout e non li attribuisce a uno specifico componente.
+
+
+PRECISAZIONI DI LETTURA — 2026-11-26T21:19+01:00
+- La sezione precedente “PROVA DEL PULSANTE AVVIA E RIAPERTURA GUI” documenta il tentativo sulla vecchia versione, quando la GUI non compariva. È superata per l'avvio: questa versione aggiornata è stata avviata senza elevazione obbligatoria e la finestra Ponte Manuel risponde. Il collaudo dei pulsanti di workflow resta comunque non eseguito.
+- L'URL ChatGPT aperto e verificato localmente non coincide con quello riportato nella FASE 1 dell'ordine. È stato conservato l'indirizzo della scheda realmente aperta; non è stato letto né modificato il contenuto della conversazione.

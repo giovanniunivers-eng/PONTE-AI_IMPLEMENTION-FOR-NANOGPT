@@ -1,0 +1,45 @@
+{
+  "protocol_version": "1.0",
+  "run_id": "C12",
+  "run_class": "Core",
+  "training_use": "TRAIN",
+  "locked_input": true,
+  "ball": {
+    "mass_kg": 0.41389,
+    "velocity_ms": 29.8,
+    "pressure_atm": 0.79,
+    "initial_velocity_vector_ms": [
+      -28.92576505,
+      0.30292098,
+      7.15879567
+    ]
+  },
+  "impact_geometry": {
+    "theta_vertical_deg": 13.9,
+    "phi_lateral_deg": 0.6,
+    "contact_y_mm": -15.0,
+    "contact_z_mm": -6.0,
+    "contact_x_mm": null,
+    "contact_x_rule": "Derived from anterior facial surface at (y,z) on locked mesh",
+    "direction_unit_vector": [
+      -0.9706632566,
+      0.0101651334,
+      0.2402280425
+    ]
+  },
+  "neck": {
+    "state": "High"
+  },
+  "models": {
+    "head_orientation": "N0_neutral_reference",
+    "head_model_id": "LOCKED_HEAD_MODEL_TBD",
+    "neck_model_id": "LOCKED_NECK_MODEL_TBD",
+    "ball_model_id": "DEFORMABLE_BALL_MODEL_TBD",
+    "material_set_id": "VALIDATED_MATERIAL_SET_TBD"
+  },
+  "derived_reference": {
+    "kinetic_energy_J": 183.775438,
+    "momentum_kgms": 12.333922,
+    "flight_time_2m_s": 0.06711409
+  }
+}

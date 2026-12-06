@@ -1,0 +1,29 @@
+{
+  "name": "Codex_FEM_PPIM_Implementation_Package",
+  "version": "1.0",
+  "status": "IMPLEMENTATION_HANDOFF_NO_REAL_SOLVER_RESULTS",
+  "primary_architecture": {
+    "stage_a": "VIVA+ 50M-standing + LS-DYNA explicit",
+    "stage_b": "FEBio brain model driven by skull kinematics"
+  },
+  "run_counts": {
+    "core": 36,
+    "anchor": 6,
+    "sealed_validation": 6,
+    "total": 48
+  },
+  "primary_integrity_rules": [
+    "validation runs never train",
+    "clinical holdout excluded from confirmatory fit",
+    "PPIM only after validation",
+    "primary PPIM independent of future dMRI abnormality locations"
+  ],
+  "external_assets_not_included": [
+    "VIVA+ model files",
+    "LS-DYNA executable/license",
+    "validated football model",
+    "FEBio executable",
+    "validated brain model",
+    "future MRI/dMRI data"
+  ]
+}

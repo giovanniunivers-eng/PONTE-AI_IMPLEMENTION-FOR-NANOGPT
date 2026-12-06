@@ -1,0 +1,21 @@
+{
+  "review_status": "TBD",
+  "reviewed_by": "TBD",
+  "review_note": "",
+  "head_cg_output_mapping": {
+    "label": "HE-Head-CoG-Local",
+    "source_file": "TBD",
+    "coordinate_system_id": "TBD",
+    "history_node_ids": [
+      "TBD"
+    ],
+    "evidence_note": "Verify against exact locked VIVA+ release."
+  },
+  "facial_contact_surface_mapping": {
+    "contact_include_path": "TBD",
+    "contact_set_id": "TBD",
+    "surface_definition": "TBD",
+    "evidence_note": "Must describe exact face/skin surface used for football contact."
+  },
+  "recommended_control_cards_path": "TBD"
+}

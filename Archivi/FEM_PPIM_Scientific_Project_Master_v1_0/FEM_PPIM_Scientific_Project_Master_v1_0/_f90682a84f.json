@@ -1,0 +1,23 @@
+{
+  "engine": "lsdyna",
+  "executable_env": "LSDYNA_BIN",
+  "threads": 8,
+  "memory": "TBD_LOCAL_CLUSTER",
+  "command_template": [
+    "{exe}",
+    "i={deck}",
+    "ncpu={threads}"
+  ],
+  "license": "external; not bundled",
+  "dry_run_default": true,
+  "native_outputs_to_preserve": [
+    "d3plot*",
+    "d3hsp",
+    "glstat",
+    "matsum",
+    "rcforc*",
+    "nodout*",
+    "binout*"
+  ],
+  "note": "Exact command options vary by build/HPC environment; lock locally."
+}

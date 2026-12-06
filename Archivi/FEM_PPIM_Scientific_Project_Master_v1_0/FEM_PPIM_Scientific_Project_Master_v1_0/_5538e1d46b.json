@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Locked deformable football model contract",
+  "type": "object",
+  "required": [
+    "contract_version",
+    "model_id",
+    "main_include_path",
+    "model_sha256",
+    "case_parameter_contract",
+    "validation_report_path"
+  ],
+  "properties": {
+    "contract_version": {
+      "type": "string"
+    },
+    "model_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "main_include_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{64}$"
+    },
+    "validation_report_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "case_parameter_contract": {
+      "type": "object",
+      "required": [
+        "velocity_parameter_names",
+        "pressure_parameter_name",
+        "mass_parameter_name"
+      ],
+      "properties": {
+        "velocity_parameter_names": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "pressure_parameter_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mass_parameter_name": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

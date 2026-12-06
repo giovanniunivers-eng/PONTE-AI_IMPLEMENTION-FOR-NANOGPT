@@ -1,0 +1,70 @@
+{
+  "protocol_version": "1.2",
+  "status": "CANDIDATE_FOR_REVIEW",
+  "coordinate_system": {
+    "+x": "anterior",
+    "+y": "left",
+    "+z": "superior"
+  },
+  "stage_a": {
+    "human_model_family": "VIVA+",
+    "human_model_variant": "50M-standing",
+    "vivaplus_release": "TBD_LOCK_EXACT_RELEASE_AND_ARCHIVE_HASH",
+    "vivaplus_root_env": "VIVAPLUS_ROOT",
+    "main_key_path": "TBD",
+    "recommended_control_cards_path": "TBD",
+    "solver": "LS-DYNA explicit",
+    "solver_build": "TBD",
+    "solver_bin_env": "LSDYNA_BIN",
+    "head_cg_output_mapping": {
+      "status": "TBD_FROM_VIVAPLUS_METADATA",
+      "expected_label": "HE-Head-CoG-Local",
+      "source_hint": "model/common/vivaplus-90-outputs-nodes.k + model/postprocess/Dynasaur definitions"
+    },
+    "facial_contact_surface_mapping": {
+      "status": "TBD_FROM_LOCKED_MODEL",
+      "contact_include_path": "TBD",
+      "contact_set_id": "TBD"
+    },
+    "neck_state_mapping_file": "configs/neck_state_mapping.locked.yaml",
+    "ball_model_id": "TBD_VALIDATED_BALL_MODEL",
+    "ball_model_hash": "TBD",
+    "mesh_hash": "TBD",
+    "ball_contract": {
+      "main_include_path": "TBD_VALIDATED_BALL_INCLUDE",
+      "case_parameter_contract": {
+        "velocity_parameter_names": [
+          "TBD_VX",
+          "TBD_VY",
+          "TBD_VZ"
+        ],
+        "pressure_parameter_name": "TBD_PRESSURE",
+        "mass_parameter_name": "TBD_MASS"
+      }
+    }
+  },
+  "stage_b": {
+    "solver": "FEBio",
+    "solver_version": "TBD",
+    "solver_bin_env": "FEBIO_BIN",
+    "brain_model_id": "TBD_VALIDATED_BRAIN_MODEL",
+    "brain_model_root_env": "BRAIN_MODEL_ROOT",
+    "mesh_hash": "TBD",
+    "material_set_id": "TBD",
+    "primary_fibre_orientation_source": "TBD_LOCK_INDEPENDENT_OF_FUTURE_ABNORMALITY_MAP",
+    "skull_boundary_set": "TBD",
+    "base_feb_path": "TBD_LOCKED_BASE_FEB_MODEL"
+  },
+  "lock_rule": "All TBD fields required by the executed stage must be resolved and hashed before real solver execution.",
+  "candidate_blockers": [
+    "VIVAPLUS_ROOT missing",
+    "LSDYNA_BIN missing",
+    "BALL_MODEL_ROOT missing",
+    "FEBIO_BIN missing",
+    "BRAIN_MODEL_ROOT missing",
+    "facial contact surface mapping requires review/lock",
+    "neck_state_mapping.locked.yaml missing"
+  ],
+  "evidence": {},
+  "candidate_complete_for_review": false
+}

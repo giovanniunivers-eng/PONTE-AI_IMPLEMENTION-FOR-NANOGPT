@@ -1,0 +1,26 @@
+{
+  "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "user_data_dir": "C:\\Users\\Manuel\\Documents\\Interpreter-Tools\\.chrome-user-data-link",
+  "profile": "Profile 3",
+  "account": "elnuevodiablo@gmail.com",
+  "cdp": "http://127.0.0.1:9222",
+  "url": "https://gemini.google.com/app/aadd1ca3ef1d2e3e",
+  "coordinator": "gemini",
+  "model": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+  "primary_channel": "gemini",
+  "nudge_seconds": 50,
+  "channels": {
+    "gemini": {
+      "coordinator": "gemini",
+      "url": "https://gemini.google.com/app/aadd1ca3ef1d2e3e",
+      "enabled": true,
+      "role": "controller_principale"
+    },
+    "openrouter": {
+      "coordinator": "openrouter",
+      "url": "https://openrouter.ai/chat?room=orc-1795367819-ySxgA5TbKsWBrQo4fmZQ",
+      "enabled": true,
+      "role": "canale_personale_su_richiesta"
+    }
+  }
+}

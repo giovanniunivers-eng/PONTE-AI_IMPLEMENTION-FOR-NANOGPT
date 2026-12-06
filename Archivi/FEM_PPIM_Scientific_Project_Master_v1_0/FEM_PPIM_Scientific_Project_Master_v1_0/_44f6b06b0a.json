@@ -1,0 +1,27 @@
+{
+  "version": "1.0",
+  "status": "TBD",
+  "mechanism": "TBD_VALIDATED_VIVAPLUS_NECK_STATE_MECHANISM",
+  "reviewed_by": "TBD",
+  "review_note": "",
+  "states": {
+    "Low": {
+      "implementation_file": "TBD",
+      "sha256": "TBD_64_HEX",
+      "description": "TBD",
+      "validation_reference": "TBD"
+    },
+    "Mid": {
+      "implementation_file": "TBD",
+      "sha256": "TBD_64_HEX",
+      "description": "TBD",
+      "validation_reference": "TBD"
+    },
+    "High": {
+      "implementation_file": "TBD",
+      "sha256": "TBD_64_HEX",
+      "description": "TBD",
+      "validation_reference": "TBD"
+    }
+  }
+}

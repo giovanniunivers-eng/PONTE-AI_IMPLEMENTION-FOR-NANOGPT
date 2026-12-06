@@ -1,0 +1,29 @@
+{
+  "version": "1.0",
+  "source": "IFAB Law 2 regulatory envelope",
+  "circumference_m": {
+    "min": 0.68,
+    "max": 0.7
+  },
+  "radius_mm_derived": {
+    "min": 108.225361,
+    "max": 111.408461
+  },
+  "mass_kg": {
+    "min": 0.41,
+    "max": 0.45
+  },
+  "pressure_atm": {
+    "min": 0.6,
+    "max": 1.1
+  },
+  "unknown_to_calibrate": [
+    "shell/panel material",
+    "thickness",
+    "bladder/gas model",
+    "damping",
+    "contact/friction",
+    "dynamic deformation/rebound"
+  ],
+  "confirmatory_rule": "No guessed material constants. Validation/calibration report required before real Stage-A runs."
+}

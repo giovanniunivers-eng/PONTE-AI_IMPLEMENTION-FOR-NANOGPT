@@ -1,0 +1,32 @@
+﻿Ponte Manuel - rapporto locale
+2026-11-23T20:58:18
+Python disponibile. WindowsApps
+Chrome risponde sulla porta locale 9222.
+Ultimo controllo del runtime risale a 97.3113892 secondi fa.
+gemini = da verificare nel pannello locale
+venice = chat letta
+chatgpt = da verificare nel pannello locale
+huggingface = pannello chiuso
+Applicazioni abilitate sul ponte:
+Ponte Manuel per Windows
+
+Gemini coordina il lavoro. Venice nella stanza OpenRouter e ChatGPT nella conversazione scelta da Manuel intervengono su richiesta. Il profilo API selezionato, per esempio Qwen, risponde alle domande indirizzate a PONTE AI.
+
+Manuel puo scrivere un comando come singolo messaggio nella chat collegata.
+PONTE STATO restituisce il profilo del ponte.
+PONTE APP github, PONTE APP github-copilot, PONTE APP abacus e PONTE APP aiwith aprono sul PC il collegamento abilitato da Manuel in Applicazioni. Disattiva revoca questa funzione.
+PONTE SCHEMA restituisce questo documento.
+PONTE RIPARA richiede al controllore di verificare e ricollegare le schede. Il controllo puo avvenire mentre Gemini lavora.
+PONTE AI seguito dalla domanda interroga il profilo selezionato.
+PONTE GEMINI, PONTE VENICE o PONTE CHATGPT seguito dal testo inoltra la richiesta alla conversazione indicata.
+
+Da una PowerShell locale aperta nella cartella Ponte Manuel sul Desktop:
+& '.\Avvia il ponte.exe' stato
+& '.\Avvia il ponte.exe' ripara
+& '.\Avvia il ponte.exe' diagnostica
+& '.\Avvia il ponte.exe' ripristina
+& '.\Avvia il ponte.exe' annulla gemini
+& '.\Avvia il ponte.exe' ciclo-on
+
+Il supervisore PowerShell avvia Python di riserva se la copia di sistema fallisce. Il ripristino recupera i componenti dalla copia verificata. Le chat richiedono le operazioni elencate. Gli script personali si avviano dalla console locale di Manuel. Un invio incerto richiede verifica nella chat. Gli errori dei servizi si leggono nel pannello locale.
+

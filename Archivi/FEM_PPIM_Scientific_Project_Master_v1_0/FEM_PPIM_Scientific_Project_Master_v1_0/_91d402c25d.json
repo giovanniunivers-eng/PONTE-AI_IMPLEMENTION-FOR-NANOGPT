@@ -1,0 +1,11 @@
+{
+  "mesh_qc": "NOT_EVALUATED",
+  "contact_qc": "NOT_EVALUATED",
+  "energy_qc": "NOT_EVALUATED",
+  "timestep_qc": "NOT_EVALUATED",
+  "boundary_condition_qc": "NOT_EVALUATED",
+  "anatomical_qc": "NOT_EVALUATED",
+  "run_id": "C09",
+  "overall_status": "NOT_EVALUATED",
+  "notes": ""
+}

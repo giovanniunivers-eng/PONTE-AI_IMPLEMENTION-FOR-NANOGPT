@@ -1,0 +1,52 @@
+{
+  "run_id": "A04",
+  "status": "NOT_RUN",
+  "kinematics": {
+    "PLA_g": null,
+    "PRA_rads2": null,
+    "PRV_rads": null,
+    "delta_v_ms": null,
+    "delta_omega_rads": null
+  },
+  "whole_brain": {
+    "MPS95": null,
+    "MPSR95": null,
+    "CSDM10": null,
+    "CSDM15": null,
+    "CSDM20": null,
+    "CSDM25": null
+  },
+  "white_matter": {
+    "AFS95": null,
+    "AFSR95": null
+  },
+  "pressure": {
+    "Pmax_kPa": null,
+    "Pmin_kPa": null
+  },
+  "stress": {
+    "VMS95_kPa": null
+  },
+  "hotspots": {
+    "top1": {
+      "centroid_mm": null,
+      "volume_mm3": null,
+      "field_file": null
+    },
+    "top5": {
+      "centroid_mm": null,
+      "volume_mm3": null,
+      "field_file": null
+    },
+    "top10": {
+      "centroid_mm": null,
+      "volume_mm3": null,
+      "field_file": null
+    },
+    "top20": {
+      "centroid_mm": null,
+      "volume_mm3": null,
+      "field_file": null
+    }
+  }
+}

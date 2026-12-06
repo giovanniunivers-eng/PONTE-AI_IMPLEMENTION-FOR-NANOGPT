@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "model_id",
+    "validation_status",
+    "mass_kg",
+    "circumference_m",
+    "pressure_atm",
+    "mesh_sensitivity",
+    "energy_balance"
+  ],
+  "properties": {
+    "validation_status": {
+      "enum": [
+        "VALIDATED_FOR_USE",
+        "LIMITED_VALIDATION",
+        "FAIL"
+      ]
+    }
+  }
+}

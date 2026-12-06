@@ -1,0 +1,21 @@
+{
+  "version": "1.0",
+  "strain_thresholds": [
+    0.1,
+    0.15,
+    0.2,
+    0.25
+  ],
+  "hotspot_percentiles": [
+    0.01,
+    0.05,
+    0.1,
+    0.2
+  ],
+  "pod_variance_target": 0.95,
+  "monte_carlo_n_initial": 500000,
+  "validation_internal_rule": {
+    "median_relative_error_target_max": 0.15,
+    "note": "Internal engineering target only; not a clinical threshold."
+  }
+}

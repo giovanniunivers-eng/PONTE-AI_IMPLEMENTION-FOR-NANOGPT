@@ -1,0 +1,13 @@
+{
+  "status": "TEMPLATE_NOT_FROZEN",
+  "validation_gate": "TBD_PASS_REQUIRED",
+  "monte_carlo_n": 500000,
+  "input_distribution_hash": "TBD",
+  "ppim_mps_hash": "TBD",
+  "ppim_mpsr_hash": "TBD",
+  "ppim_afs_hash": "TBD",
+  "ppim_consensus_hash": "TBD",
+  "ppim_uncertainty_hash": "TBD",
+  "clinical_holdout_unblinded": false,
+  "frozen_at": "TBD"
+}

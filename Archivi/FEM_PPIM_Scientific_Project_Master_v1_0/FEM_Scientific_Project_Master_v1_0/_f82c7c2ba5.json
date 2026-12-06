@@ -1,0 +1,11 @@
+{
+  "status": "TEMPLATE_NOT_FROZEN",
+  "training_runs": ["C01-C36", "A01-A06"],
+  "validation_runs_used": false,
+  "pod_variance_target": 0.95,
+  "surrogate_family": "TBD_SELECTED_WITH_TRAINING_CV_ONLY",
+  "hyperparameters": null,
+  "training_data_hash": "TBD",
+  "model_artifact_hash": "TBD",
+  "frozen_at": "TBD"
+}

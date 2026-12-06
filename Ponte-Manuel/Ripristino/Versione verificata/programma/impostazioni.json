@@ -1,0 +1,23 @@
+{
+  "profilo": "hf",
+  "profili": {
+    "hf": {
+      "tipo": "da_profilo",
+      "file_modello": "hf.config.toml"
+    },
+    "hf-thinking": {
+      "tipo": "da_profilo",
+      "file_modello": "hf-thinking.config.toml"
+    },
+    "fast": {
+      "tipo": "da_profilo",
+      "file_modello": "fast.config.toml"
+    },
+    "openrouter": {
+      "tipo": "openrouter",
+      "file_modello": "openrouter.config.toml"
+    }
+  },
+  "pannello_hf": "https://endpoints.huggingface.co/Cecasinu/endpoints/dedicated",
+  "gemini_ogni_minuto": true
+}

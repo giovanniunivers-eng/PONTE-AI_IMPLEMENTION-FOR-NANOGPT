@@ -1,0 +1,8 @@
+{
+  "status": "TEMPLATE_NOT_FROZEN",
+  "validation_runs": ["V01", "V02", "V03", "V04", "V05", "V06"],
+  "predictions_generated_before_validation_outputs_opened": true,
+  "prediction_artifact_hash": "TBD",
+  "surrogate_hash": "TBD",
+  "frozen_at": "TBD"
+}

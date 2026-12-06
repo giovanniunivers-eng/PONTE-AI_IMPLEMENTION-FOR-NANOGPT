@@ -1,0 +1,31 @@
+{
+  "status": "CANDIDATES_NOT_LOCKED",
+  "stage_a": {
+    "human_model": {
+      "family": "VIVA+",
+      "variant": "50M-standing",
+      "candidate_release_line": "2.0.x",
+      "notes": "Official docs identify v2.0.1 as CP550-qualified and v2.0.2 as a minor formatting/PIPER update. Exact archive must be acquired and hashed before lock."
+    },
+    "solver": {
+      "family": "LS-DYNA explicit",
+      "candidate_version": null,
+      "reason_unlocked": "commercial executable/build/license not supplied"
+    },
+    "football_model": {
+      "candidate": null,
+      "reason_unlocked": "validated calibrated model not supplied"
+    }
+  },
+  "stage_b": {
+    "solver": {
+      "family": "FEBio",
+      "candidate_version": "4.13",
+      "reason_unlocked": "exact executable/source build not yet present and hashed"
+    },
+    "brain_model": {
+      "candidate": null,
+      "reason_unlocked": "validated brain mesh/material/boundary/fibre source not supplied"
+    }
+  }
+}
